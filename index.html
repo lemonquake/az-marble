@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Marble Level Editor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Canvas Container -->
+      <div id="canvas-container"></div>
+
+      <!-- UI Overlay -->
+      <div id="ui-layer" class="editor-mode">
+        
+        <!-- Top Menu Bar -->
+        <div class="top-bar glass">
+          <div class="logo">MarbleForge 3D</div>
+          <div class="mode-toggles">
+            <button id="btn-mode-editor" class="active">Editor</button>
+            <button id="btn-mode-play">Play</button>
+          </div>
+          <div class="actions">
+            <button id="btn-clear" class="danger">Clear Level</button>
+          </div>
+        </div>
+
+        <!-- Left Toolbar (Tools) -->
+        <div class="toolbar glass">
+          <div class="tool-group">
+            <button class="tool-btn active" data-tool="select" title="Select Object">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="track" title="Place Track">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="escalator" title="Place Escalator">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><path d="M21 8l-9-5-9 5"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="goal" title="Place Finish Goal">
+            <button class="tool-btn" data-tool="start" title="Place Player Start">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel (Properties) -->
+        <div class="properties-panel glass" id="properties-panel" style="display: none;">
+          <div class="panel-header">Properties</div>
+          <div class="panel-body" id="properties-content">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Bottom Panel (Marbles) -->
+        <div class="bottom-bar glass" id="marble-tray" style="display: none;">
+          <div class="tray-title">Select Marble to Spawn</div>
+          <div class="marbles-list">
+            <div class="marble-btn" data-type="shiny">
+              <div class="preview shiny"></div>
+              <span>Shiny</span>
+            </div>
+            <div class="marble-btn" data-type="glowing">
+              <div class="preview glowing"></div>
+              <span>Glowing</span>
+            </div>
+            <div class="marble-btn" data-type="matte">
+              <div class="preview matte"></div>
+              <span>Matte</span>
+            </div>
+            <div class="marble-btn" data-type="glass">
+              <div class="preview glass-mat"></div>
+              <span>Glass</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
